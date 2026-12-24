@@ -146,6 +146,9 @@ function ColorKnitter() {
   }, [circleImage]);
   const sequenceRef     = useRef(sequence);
   const audioRef        = useRef(null);
+  const speechTimerRef  = useRef(null);
+const speechTokenRef  = useRef(0);
+  
   sequenceRef.current   = sequence;
 
   useEffect(() => {
@@ -313,15 +316,60 @@ function ColorKnitter() {
   const colorAcc = (c) => colorName(c).replace(/ий$/,'юю').replace(/[ыо]й$/,'ую');
   const isMultiColor = sequence.length>1 && sequence.some(it=>it.color.some((v,k)=>v!==sequence[0].color[k]));
   const speak = (item) => {
-    if(!item)return;
-    const t = item.isColorChange
-      ? `${colorFem(item.color)} нить, ${getSector(item.value)}${getPos(item.value)}`
-      : `${getSector(item.value)}${getPos(item.value)}`;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t); u.lang='ru-RU';
-    window.speechSynthesis.speak(u);
-  };
+  if (!item) return;
 
+  const t = item.isColorChange
+    ? `${colorFem(item.color)} нить, ${getSector(item.value)}${getPos(item.value)}`
+    : `${getSector(item.value)}${getPos(item.value)}`;
+
+  const token = ++speechTokenRef.current;
+
+  if (speechTimerRef.current) {
+    clearTimeout(speechTimerRef.current);
+    speechTimerRef.current = null;
+  }
+
+  window.speechSynthesis.cancel();
+
+  speechTimerRef.current = setTimeout(() => {
+    if (token !== speechTokenRef.current) return;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    // Сначала пытаемся найти русский голос
+    const voice =
+      voices.find(v => v.lang === 'ru-RU') ||
+      voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ru'));
+
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'ru-RU';
+
+    if (voice) u.voice = voice;
+
+    u.onend = () => {
+      if (token === speechTokenRef.current) {
+        speechTimerRef.current = null;
+      }
+    };
+
+    u.onerror = () => {
+      if (token !== speechTokenRef.current) return;
+
+      // Chrome иногда сбрасывает speechSynthesis.
+      // Делаем одну повторную попытку.
+      speechTimerRef.current = setTimeout(() => {
+        if (token !== speechTokenRef.current) return;
+
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+        speechTimerRef.current = null;
+      }, 100);
+    };
+
+    window.speechSynthesis.speak(u);
+    speechTimerRef.current = null;
+  }, 40);
+};
   // Файл ColorKnitter: «Гвоздей: N», заголовки «=== Цвет [r, g, b] ... ===», шаги «12. D5»
   const parseCK = (text) => {
     const nm=text.match(/Гвоздей:\s*(\d+)/); const n=normalizeNails(nm?+nm[1]:260), q=n/4;
