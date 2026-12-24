@@ -223,16 +223,75 @@ function ColorKnitter() {
     });
   };
 
-  useEffect(() => {
-    const onKey = (e) => {
-      if (!sequenceRef.current.length) return;
-      if (e.key==='ArrowRight'&&!e.ctrlKey){e.preventDefault();moveSteps(1);}
-      else if(e.key==='ArrowLeft'&&!e.ctrlKey){e.preventDefault();moveSteps(-1);}
-      else if(e.key===' '){e.preventDefault();setIsPlaying(p=>!p);}
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
+ useEffect(() => {
+  const onKey = (e) => {
+
+    // Ctrl+Z / Ctrl+Я — сохранить позицию
+    if (e.ctrlKey && (e.key.toLowerCase() === 'z' || e.key.toLowerCase() === 'я')) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (sequenceRef.current.length) saveProgress();
+      return;
+    }
+
+    if (!sequenceRef.current.length) return;
+
+    // Пробел — только Play / Pause
+    if (e.key === ' ') {
+      e.preventDefault();
+      e.stopPropagation();
+      setIsPlaying(p => !p);
+      return;
+    }
+
+    // Стрелка влево — только шаг назад
+    if (e.key === 'ArrowLeft' && !e.ctrlKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      moveSteps(-1);
+      return;
+    }
+
+    // Стрелка вправо — только шаг вперёд
+    if (e.key === 'ArrowRight' && !e.ctrlKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      moveSteps(1);
+      return;
+    }
+
+    // Стрелка вверх — увеличить скорость
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      e.stopPropagation();
+
+      setSpeedMultiplier(prev => {
+        const i = SPEEDS.indexOf(prev);
+        return SPEEDS[Math.min(i + 1, SPEEDS.length - 1)];
+      });
+      return;
+    }
+
+    // Стрелка вниз — уменьшить скорость
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      e.stopPropagation();
+
+      setSpeedMultiplier(prev => {
+        const i = SPEEDS.indexOf(prev);
+        return SPEEDS[Math.max(i - 1, 0)];
+      });
+      return;
+    }
+  };
+
+  // capture=true — клавиатура перехватывается раньше кнопок интерфейса
+  window.addEventListener('keydown', onKey, true);
+
+  return () => {
+    window.removeEventListener('keydown', onKey, true);
+  };
+}, []);
 
   // Сектора D, C, A, B по четверти гвоздей (при 260 — по 65)
   const getSector = (n) => { if(!n)return''; const q=nailsRef.current/4; if(n<=q)return'D'; if(n<=2*q)return'C'; if(n<=3*q)return'A'; return'B'; };
