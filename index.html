@@ -387,7 +387,7 @@ function ColorKnitter() {
   const startAutoPlay = () => {
     if(playIntervalRef.current)return;
     if(goalReachedRef.current&&targetSteps>0){stepCountRef.current=0;setRemainingSteps(targetSteps);goalReachedRef.current=false;}
-    const delay=(6-speedMultiplier)/1.1*1000;
+    const delay=(speedMultiplier===0.5?2500:speedMultiplier===0.75?2100:speedMultiplier===1?1800:speedMultiplier===1.25?1500:1000);
     playIntervalRef.current=setInterval(()=>{
       setCurrentIndex(prev=>{
         const next=prev+1;
