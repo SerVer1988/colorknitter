@@ -711,17 +711,13 @@ function setMode(m){
 window.setNailLayout = function(layout){
   nailLayout = layout;
 
-  $('btn-nails-circle').classList.toggle(
-    'active',
-    layout === 'circle'
-  );
+  document
+    .getElementById('btn-nails-circle')
+    .classList.toggle('active', layout === 'circle');
 
-  $('btn-nails-inner').classList.toggle(
-    'active',
-    layout === 'inner'
-  );
-
-  if (image) drawPhoto();
+  document
+    .getElementById('btn-nails-inner')
+    .classList.toggle('active', layout === 'inner');
 };
 function setFilter(f){
   currentFilter=f;
