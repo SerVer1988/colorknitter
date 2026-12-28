@@ -33,6 +33,7 @@ const CK = CKCore();
 let canvas=document.getElementById('canvas'), ctx=canvas.getContext('2d');
 let image=null, sequence=[], isGenerating=false, worker=null, lastResult=null;
 let mode='bw', currentFilter='normal', board='white';
+let nailLayout='circle';
 let imgX=0, imgY=0, imgScale=1, imgNatW=0, imgNatH=0;
 let fakeCanvas=document.createElement('canvas'), fakeCtx=fakeCanvas.getContext('2d', { willReadFrequently: true });
 let width, height, x0, y0, radius, dpr=window.devicePixelRatio||1;
@@ -706,6 +707,21 @@ function setMode(m){
   $('color-select-block').style.display=m==='color'?'block':'none';
   $('interval-col').style.display=m!=='bw'?'block':'none';
   if(image)drawPhoto();
+}
+function setNailLayout(layout){
+  nailLayout = layout;
+
+  $('btn-nails-circle').classList.toggle(
+    'active',
+    layout === 'circle'
+  );
+
+  $('btn-nails-inner').classList.toggle(
+    'active',
+    layout === 'inner'
+  );
+
+  if (image) drawPhoto();
 }
 function setFilter(f){
   currentFilter=f;
