@@ -322,6 +322,16 @@ function CKCore() {
     return { draw, toRGBA, pos };
   }
 
-  return { createGenerator, createRun, createPreview, nailPositions, srgb2lin, lin2srgb, lin2L, LUT_SIZE };
+return {
+  createGenerator,
+  createRun,
+  createPreview,
+  nailPositions,
+  innerNailPositions,
+  srgb2lin,
+  lin2srgb,
+  lin2L,
+  LUT_SIZE
+};
 }
 if (typeof module !== 'undefined') module.exports = CKCore;
