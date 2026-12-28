@@ -708,7 +708,7 @@ function setMode(m){
   $('interval-col').style.display=m!=='bw'?'block':'none';
   if(image)drawPhoto();
 }
-function setNailLayout(layout){
+window.setNailLayout = function(layout){
   nailLayout = layout;
 
   $('btn-nails-circle').classList.toggle(
@@ -722,7 +722,7 @@ function setNailLayout(layout){
   );
 
   if (image) drawPhoto();
-}
+};
 function setFilter(f){
   currentFilter=f;
   document.querySelectorAll('#filter-block .filter-btn').forEach((b,i)=>{
