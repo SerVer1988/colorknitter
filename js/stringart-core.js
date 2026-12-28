@@ -35,7 +35,35 @@ function CKCore() {
     }
     return { x, y };
   }
+  // Положение внутренних гвоздей
+  function innerNailPositions(count, size, margin) {
+    const c = size / 2;
+    const r = size / 2 - margin;
 
+    const x = new Float64Array(count);
+    const y = new Float64Array(count);
+
+    const innerRadius = r * 0.85;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    for (let i = 0; i < count; i++) {
+      const radius =
+        Math.sqrt((i + 0.5) / count) * innerRadius;
+
+      const angle =
+        i * goldenAngle;
+
+      x[i] =
+        c + radius * Math.cos(angle);
+
+      y[i] =
+        c + radius * Math.sin(angle);
+    }
+
+    return { x, y };
+  }
+
+  // Обход пикселей отрезка со сглаживанием
   // Обход пикселей отрезка со сглаживанием (по мотивам алгоритма Ву):
   // на каждом шаге по главной оси нить делит покрытие между двумя соседними пикселями.
   // Возвращает параметры обхода, чтобы горячие циклы были без вызовов функций.
