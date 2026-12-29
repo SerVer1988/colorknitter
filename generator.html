@@ -62,7 +62,7 @@
       id="btn-nails-circle"
       type="button"
       onclick="
-        nailLayout='circle';
+        nailLayout='circle'; drawNails();
         this.classList.add('active');
         document.getElementById('btn-nails-inner').classList.remove('active');
       ">
@@ -74,7 +74,7 @@
       id="btn-nails-inner"
       type="button"
       onclick="
-        nailLayout='inner';
+        nailLayout='inner'; drawNails();
         this.classList.add('active');
         document.getElementById('btn-nails-circle').classList.remove('active');
       ">
