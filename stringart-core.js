@@ -253,11 +253,13 @@ function CKCore() {
 
   // ─── Превью: как будет выглядеть работа (нить в масштабе рамы) ─────────────
   // margin — отступ гвоздей от края картинки, как у круга на экране
-  function createPreview(size, nNails, threadPx, colorsLin, margin, boardLin) {
+  function createPreview(size, nNails, threadPx, colorsLin, margin, boardLin, nailLayout) {
     const bd = boardLin || [1, 1, 1];
     const B = new Float32Array(size * size * 3);
     for (let i = 0; i < size * size; i++) { B[i * 3] = bd[0]; B[i * 3 + 1] = bd[1]; B[i * 3 + 2] = bd[2]; }
-    const pos = nailPositions(nNails, size, margin == null ? 1.5 : margin);
+    const pos = nailLayout === 'inner'
+  ? innerNailPositions(nNails, size, margin == null ? 1.5 : margin)
+  : nailPositions(nNails, size, margin == null ? 1.5 : margin);
     const R = size / 2 - (margin == null ? 1.5 : margin) + 1;
     function draw(a, b, ci) {
       const p = lineSetup(pos.x[a], pos.y[a], pos.x[b], pos.y[b]);
