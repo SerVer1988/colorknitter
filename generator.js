@@ -727,9 +727,20 @@ function setMode(m){
   $('filter-block').style.display=m!=='color'?'block':'none';
   $('color-select-block').style.display=m==='color'?'block':'none';
   $('interval-col').style.display=m!=='bw'?'block':'none';
+   if(image)drawPhoto();
+}
+
+function setNailLayout(layout){
+  nailLayout = layout;
+
+  document.getElementById('btn-nails-circle')
+    .classList.toggle('active', layout === 'circle');
+
+  document.getElementById('btn-nails-inner')
+    .classList.toggle('active', layout === 'inner');
+
   if(image)drawPhoto();
 }
-  nailLayout = layout;
 
   document.getElementById('btn-nails-circle')
     .classList.toggle('active', layout === 'circle');
