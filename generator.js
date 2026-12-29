@@ -468,7 +468,15 @@ function workerMain(CK, post){
     if(m.cmd==='start'){
       const p=m.params; P=p.preview.size; maxLines=p.maxLines;
       run=CK.createRun(p);
-      preview=CK.createPreview(P,p.nails,p.preview.threadPx,p.preview.colors,p.preview.margin,p.preview.board);
+      preview=CK.createPreview(
+  P,
+  p.nails,
+  p.preview.threadPx,
+  p.preview.colors,
+  p.preview.margin,
+  p.preview.board,
+  p.nailLayout
+);
       counts=p.colors.map(()=>0); lastPost=Date.now();
       setTimeout(frame,0);
     }else if(m.cmd==='stop'){ stopped=true; if(run) run.finish(); }
