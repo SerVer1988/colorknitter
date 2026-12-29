@@ -708,17 +708,24 @@ function setMode(m){
   $('interval-col').style.display=m!=='bw'?'block':'none';
   if(image)drawPhoto();
 }
-window.setNailLayout = function(layout){
+function setNailLayout(layout){
   nailLayout = layout;
 
-  document
-    .getElementById('btn-nails-circle')
+  document.getElementById('btn-nails-circle')
     .classList.toggle('active', layout === 'circle');
 
-  document
-    .getElementById('btn-nails-inner')
+  document.getElementById('btn-nails-inner')
     .classList.toggle('active', layout === 'inner');
-};
+}
+
+document.getElementById('btn-nails-circle').addEventListener('click', () => {
+  setNailLayout('circle');
+});
+
+document.getElementById('btn-nails-inner').addEventListener('click', () => {
+  setNailLayout('inner');
+});
+
 function setFilter(f){
   currentFilter=f;
   document.querySelectorAll('#filter-block .filter-btn').forEach((b,i)=>{
