@@ -57,9 +57,31 @@
 <div>
   <div class="s-label"><span>Расположение гвоздей</span></div>
   <div class="mode-row">
-    <button class="mode-btn active" id="btn-nails-circle" type="button">◯ По окружности</button>
-    <button class="mode-btn" id="btn-nails-inner" type="button">⦿ Внутри круга</button>
+    <button
+      class="mode-btn active"
+      id="btn-nails-circle"
+      type="button"
+      onclick="
+        nailLayout='circle';
+        this.classList.add('active');
+        document.getElementById('btn-nails-inner').classList.remove('active');
+      ">
+      ◯ По окружности
+    </button>
+
+    <button
+      class="mode-btn"
+      id="btn-nails-inner"
+      type="button"
+      onclick="
+        nailLayout='inner';
+        this.classList.add('active');
+        document.getElementById('btn-nails-circle').classList.remove('active');
+      ">
+      ⦿ Внутри круга
+    </button>
   </div>
+</div>
 </div>
     <div id="filter-block">
       <div class="s-label"><span>Фильтр</span></div>
