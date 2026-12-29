@@ -543,7 +543,7 @@ function startGenerate(){
     }
   });
   worker.postMessage({cmd:'start',params:{
-    size:tg.N, nails:n, channels:color?3:1, target:tg.T, weight:tg.W, margin:tg.margin,
+    size:tg.N, nails:n, nailLayout, channels:color?3:1, target:tg.T, weight:tg.W, margin:tg.margin,
     alpha, colors:coreColors, allowed, blockSize:multi?interval:1e9, maxLines,
     minGap:Math.max(4,Math.round(ALGO.minGap*n/260)), negWeight:ALGO.negWeight, stopFrac:ALGO.stopFrac,
     board:color?bl:[boardGray],
