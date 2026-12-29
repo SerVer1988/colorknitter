@@ -33,7 +33,6 @@ const CK = CKCore();
 let canvas=document.getElementById('canvas'), ctx=canvas.getContext('2d');
 let image=null, sequence=[], isGenerating=false, worker=null, lastResult=null;
 let mode='bw', currentFilter='normal', board='white';
-let nailLayout='circle';
 let imgX=0, imgY=0, imgScale=1, imgNatW=0, imgNatH=0;
 let fakeCanvas=document.createElement('canvas'), fakeCtx=fakeCanvas.getContext('2d', { willReadFrequently: true });
 let width, height, x0, y0, radius, dpr=window.devicePixelRatio||1;
@@ -109,30 +108,9 @@ function drawEmpty(){
 function drawNails(){
   const n=nailsCount();
   ctx.fillStyle=board==='black'?'#888':NAIL_COLOR;
-
-  if(nailLayout==='inner'){
-    const pos=CK.innerNailPositions(n,canvas.width,PADDING);
-
-    for(let i=0;i<n;i++){
-      ctx.beginPath();
-      ctx.arc(pos.x[i],pos.y[i],NAIL_RADIUS,0,Math.PI*2);
-      ctx.fill();
-    }
-
-    return;
-  }
-
   for(let i=0;i<n;i++){
     const t=i*2*Math.PI/n;
-    ctx.beginPath();
-    ctx.arc(
-      x0+radius*Math.cos(t),
-      y0+radius*Math.sin(t),
-      NAIL_RADIUS,
-      0,
-      Math.PI*2
-    );
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(x0+radius*Math.cos(t),y0+radius*Math.sin(t),NAIL_RADIUS,0,Math.PI*2); ctx.fill();
   }
 }
 
@@ -468,15 +446,7 @@ function workerMain(CK, post){
     if(m.cmd==='start'){
       const p=m.params; P=p.preview.size; maxLines=p.maxLines;
       run=CK.createRun(p);
-      preview=CK.createPreview(
-  P,
-  p.nails,
-  p.preview.threadPx,
-  p.preview.colors,
-  p.preview.margin,
-  p.preview.board,
-  p.nailLayout
-);
+      preview=CK.createPreview(P,p.nails,p.preview.threadPx,p.preview.colors,p.preview.margin,p.preview.board);
       counts=p.colors.map(()=>0); lastPost=Date.now();
       setTimeout(frame,0);
     }else if(m.cmd==='stop'){ stopped=true; if(run) run.finish(); }
@@ -572,7 +542,7 @@ function startGenerate(){
     }
   });
   worker.postMessage({cmd:'start',params:{
-    size:tg.N, nails:n, nailLayout, channels:color?3:1, target:tg.T, weight:tg.W, margin:tg.margin,
+    size:tg.N, nails:n, channels:color?3:1, target:tg.T, weight:tg.W, margin:tg.margin,
     alpha, colors:coreColors, allowed, blockSize:multi?interval:1e9, maxLines,
     minGap:Math.max(4,Math.round(ALGO.minGap*n/260)), negWeight:ALGO.negWeight, stopFrac:ALGO.stopFrac,
     board:color?bl:[boardGray],
@@ -735,36 +705,8 @@ function setMode(m){
   $('filter-block').style.display=m!=='color'?'block':'none';
   $('color-select-block').style.display=m==='color'?'block':'none';
   $('interval-col').style.display=m!=='bw'?'block':'none';
-   if(image)drawPhoto();
-}
-
-function setNailLayout(layout){
-  nailLayout = layout;
-
-  document.getElementById('btn-nails-circle')
-    .classList.toggle('active', layout === 'circle');
-
-  document.getElementById('btn-nails-inner')
-    .classList.toggle('active', layout === 'inner');
-
   if(image)drawPhoto();
 }
-
-  document.getElementById('btn-nails-circle')
-    .classList.toggle('active', layout === 'circle');
-
-  document.getElementById('btn-nails-inner')
-    .classList.toggle('active', layout === 'inner');
-}
-
-document.getElementById('btn-nails-circle').addEventListener('click', () => {
-  setNailLayout('circle');
-});
-
-document.getElementById('btn-nails-inner').addEventListener('click', () => {
-  setNailLayout('inner');
-});
-
 function setFilter(f){
   currentFilter=f;
   document.querySelectorAll('#filter-block .filter-btn').forEach((b,i)=>{
