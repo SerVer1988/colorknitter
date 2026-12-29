@@ -109,9 +109,30 @@ function drawEmpty(){
 function drawNails(){
   const n=nailsCount();
   ctx.fillStyle=board==='black'?'#888':NAIL_COLOR;
+
+  if(nailLayout==='inner'){
+    const pos=CK.innerNailPositions(n,canvas.width,PADDING);
+
+    for(let i=0;i<n;i++){
+      ctx.beginPath();
+      ctx.arc(pos.x[i],pos.y[i],NAIL_RADIUS,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    return;
+  }
+
   for(let i=0;i<n;i++){
     const t=i*2*Math.PI/n;
-    ctx.beginPath(); ctx.arc(x0+radius*Math.cos(t),y0+radius*Math.sin(t),NAIL_RADIUS,0,Math.PI*2); ctx.fill();
+    ctx.beginPath();
+    ctx.arc(
+      x0+radius*Math.cos(t),
+      y0+radius*Math.sin(t),
+      NAIL_RADIUS,
+      0,
+      Math.PI*2
+    );
+    ctx.fill();
   }
 }
 
