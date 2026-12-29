@@ -708,7 +708,6 @@ function setMode(m){
   $('interval-col').style.display=m!=='bw'?'block':'none';
   if(image)drawPhoto();
 }
-function setNailLayout(layout){
   nailLayout = layout;
 
   document.getElementById('btn-nails-circle')
