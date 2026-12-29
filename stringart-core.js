@@ -76,7 +76,9 @@ function CKCore() {
     const board = o.board || [1, 1, 1];
     const S = new Float32Array(N * N * CH);
     for (let i = 0; i < N * N; i++) for (let c = 0; c < CH; c++) S[i * CH + c] = board[c] == null ? board[0] : board[c];
-    const pos = nailPositions(nN, N, o.margin || 1.5);
+    const pos = o.nailLayout === 'inner'
+  ? innerNailPositions(nN, N, o.margin || 1.5)
+  : nailPositions(nN, N, o.margin || 1.5);
 
     // Параметры всех хорд считаем один раз
     const pairs = new Array(nN * nN);
